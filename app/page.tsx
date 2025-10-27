@@ -36,7 +36,7 @@ export default function Home() {
     return () => observer.disconnect()
   }, [])
 
-  // Marquee animation
+  // Marquee animation (kept JS approach you had)
   useEffect(() => {
     const marqueeElement = marqueeRef.current
     if (!marqueeElement) return
@@ -78,6 +78,7 @@ export default function Home() {
     "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg",
   ]
 
+  // NOTE: keep these IDs in sync with section `id` attributes below
   const sectionIds = ["intro", "about", "work", "testimonials", "connect"]
 
   return (
@@ -241,140 +242,140 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Recent Projects Section */}
-<section
-  id="projects"
-  ref={(el) => (sectionsRef.current[2] = el)}
-  className="min-h-screen py-20 sm:py-32 opacity-0"
->
-  <div className="space-y-12 sm:space-y-16">
-    <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-      <h2 className="text-3xl sm:text-4xl font-light">Recent Projects</h2>
-    </div>
-
-    <div className="space-y-8 sm:space-y-12">
-      {[
-        {
-          year: "01",
-          title: "E-Commerce Website",
-          description:
-            "An online store with product pages, cart, and checkout features.",
-          tech: ["WordPress", "WooCommerce",],
-        },
-        {
-          year: "02",
-          title: "Portfolio Website",
-          description:
-            "A personal website to showcase my work and skills with smooth animations.",
-          tech: ["React", "Next.js", "Tailwind CSS",],
-        },
-        {
-          year: "03",
-          title: "Fitness Dashboard",
-          description:
-            "A fitness tracker with charts and login to save workout progress.",
-          tech: ["React", "Firebase", "Next.js"],
-        },
-        {
-          year: "04",
-          title: "Task Manager App",
-          description:
-            "A simple to-do app to add, edit, and organize daily tasks.",
-          tech: ["React", "Tailwind CSS"],
-        },
-      ].map((project, index) => (
-        <div
-          key={index}
-          className="group grid lg:grid-cols-12 gap-4 sm:gap-8 py-6 sm:py-8 border-b border-border/50 hover:border-border transition-colors duration-500"
+        {/* Recent Projects Section (ID is "work" to match nav dots) */}
+        <section
+          id="work"
+          ref={(el) => (sectionsRef.current[2] = el)}
+          className="min-h-screen py-20 sm:py-32 opacity-0"
         >
-          <div className="lg:col-span-2">
-            <div className="text-xl sm:text-2xl font-light text-muted-foreground group-hover:text-foreground transition-colors duration-500">
-              {project.year}
+          <div className="space-y-12 sm:space-y-16">
+            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+              <h2 className="text-3xl sm:text-4xl font-light">Recent Projects</h2>
+            </div>
+
+            <div className="space-y-8 sm:space-y-12">
+              {[
+                {
+                  year: "01",
+                  title: "E-Commerce Website",
+                  description:
+                    "An online store with product pages, cart, and checkout features.",
+                  tech: ["WordPress", "WooCommerce"],
+                },
+                {
+                  year: "02",
+                  title: "Portfolio Website",
+                  description:
+                    "A personal website to showcase my work and skills with smooth animations.",
+                  tech: ["React", "Next.js", "Tailwind CSS"],
+                },
+                {
+                  year: "03",
+                  title: "Fitness Dashboard",
+                  description:
+                    "A fitness tracker with charts and login to save workout progress.",
+                  tech: ["React", "Firebase", "Next.js"],
+                },
+                {
+                  year: "04",
+                  title: "Task Manager App",
+                  description:
+                    "A simple to-do app to add, edit, and organize daily tasks.",
+                  tech: ["React", "Tailwind CSS"],
+                },
+              ].map((project, index) => (
+                <div
+                  key={index}
+                  className="group grid lg:grid-cols-12 gap-4 sm:gap-8 py-6 sm:py-8 border-b border-border/50 hover:border-border transition-colors duration-500"
+                >
+                  <div className="lg:col-span-2">
+                    <div className="text-xl sm:text-2xl font-light text-muted-foreground group-hover:text-foreground transition-colors duration-500">
+                      {project.year}
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-6 space-y-3">
+                    <div>
+                      <h3 className="text-lg sm:text-xl font-medium">{project.title}</h3>
+                    </div>
+                    <p className="text-muted-foreground leading-relaxed max-w-lg">
+                      {project.description}
+                    </p>
+                  </div>
+
+                  <div className="lg:col-span-4 flex flex-wrap gap-2 lg:justify-end mt-2 lg:mt-0">
+                    {project.tech.map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-2 py-1 text-xs text-muted-foreground rounded group-hover:border-muted-foreground/50 transition-colors duration-500"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
+        </section>
 
-          <div className="lg:col-span-6 space-y-3">
-            <div>
-              <h3 className="text-lg sm:text-xl font-medium">{project.title}</h3>
-            </div>
-            <p className="text-muted-foreground leading-relaxed max-w-lg">
-              {project.description}
-            </p>
-          </div>
-
-          <div className="lg:col-span-4 flex flex-wrap gap-2 lg:justify-end mt-2 lg:mt-0">
-            {project.tech.map((tech) => (
-              <span
-                key={tech}
-                className="px-2 py-1 text-xs text-muted-foreground rounded group-hover:border-muted-foreground/50 transition-colors duration-500"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-        </div>
-      ))}
-    </div>
-  </div>
-</section>
         {/* Testimonials Section */}
-<section
-  id="testimonials"
-  ref={(el) => (sectionsRef.current[3] = el)}
-  className="min-h-screen py-20 sm:py-32 opacity-0"
->
-  <div className="space-y-12 sm:space-y-16">
-    <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-      <h2 className="text-3xl sm:text-4xl font-light">Testimonials</h2>
-    </div>
-
-    <div className="space-y-8 sm:space-y-12">
-      {[
-        {
-          name: "Haseeb Farooq",
-          gender: "male",
-          testimonial:
-            "Hunain built our e-commerce website from scratch. The design is modern, responsive, and our customers love it.",
-        },
-        {
-          name: "Rubab Abdul",
-          gender: "female",
-          testimonial:
-            "Hunain redesigned my CV beautifully. It looks professional and helped me get interview calls quickly.",
-        },
-        {
-          name: "Sara Malik",
-          gender: "female",
-          testimonial:
-            "My portfolio website now looks sleek and professional. Hunain translated my ideas into code perfectly.",
-        },
-      ].map((testi, index) => (
-        <div
-          key={index}
-          className="group flex flex-col sm:flex-row items-start gap-6 p-6 sm:p-8 border border-border/50 hover:border-border transition-all duration-500 bg-muted/5 rounded-2xl shadow-sm hover:shadow-md hover:-translate-y-1"
+        <section
+          id="testimonials"
+          ref={(el) => (sectionsRef.current[3] = el)}
+          className="min-h-screen py-20 sm:py-32 opacity-0"
         >
-          {/* Profile Placeholder */}
-          <div className="flex-shrink-0 flex justify-center items-center w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-muted/30 border border-border/40 shadow-inner">
-            {testi.gender === "male" ? (
-              <User className="w-8 h-8 sm:w-10 sm:h-10 text-muted-foreground" />
-            ) : (
-              <UserRound className="w-8 h-8 sm:w-10 sm:h-10 text-muted-foreground" />
-            )}
-          </div>
+          <div className="space-y-12 sm:space-y-16">
+            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+              <h2 className="text-3xl sm:text-4xl font-light">Testimonials</h2>
+            </div>
 
-          {/* Testimonial Text */}
-          <div className="flex-1 space-y-2">
-            <h3 className="text-lg sm:text-xl font-medium">{testi.name}</h3>
-            <p className="text-muted-foreground leading-relaxed italic text-base sm:text-lg">
-              "{testi.testimonial}"
-            </p>
-          </div>
-        </div>
-      ))}
-    </div>
-  </div>
-</section>
+            <div className="space-y-8 sm:space-y-12">
+              {[
+                {
+                  name: "Haseeb Farooq",
+                  gender: "male",
+                  testimonial:
+                    "Hunain built our e-commerce website from scratch. The design is modern, responsive, and our customers love it.",
+                },
+                {
+                  name: "Rubab Abdul",
+                  gender: "female",
+                  testimonial:
+                    "Hunain redesigned my CV beautifully. It looks professional and helped me get interview calls quickly.",
+                },
+                {
+                  name: "Sara Malik",
+                  gender: "female",
+                  testimonial:
+                    "My portfolio website now looks sleek and professional. Hunain translated my ideas into code perfectly.",
+                },
+              ].map((testi, index) => (
+                <div
+                  key={index}
+                  className="group flex flex-col sm:flex-row items-start gap-6 p-6 sm:p-8 border border-border/50 hover:border-border transition-all duration-500 bg-muted/5 rounded-2xl shadow-sm hover:shadow-md hover:-translate-y-1"
+                >
+                  {/* Profile Placeholder */}
+                  <div className="flex-shrink-0 flex justify-center items-center w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-muted/30 border border-border/40 shadow-inner">
+                    {testi.gender === "male" ? (
+                      <User className="w-8 h-8 sm:w-10 sm:h-10 text-muted-foreground" />
+                    ) : (
+                      <UserRound className="w-8 h-8 sm:w-10 sm:h-10 text-muted-foreground" />
+                    )}
+                  </div>
 
+                  {/* Testimonial Text */}
+                  <div className="flex-1 space-y-2">
+                    <h3 className="text-lg sm:text-xl font-medium">{testi.name}</h3>
+                    <p className="text-muted-foreground leading-relaxed italic text-base sm:text-lg">
+                      "{testi.testimonial}"
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
         {/* Connect Section */}
         <section
